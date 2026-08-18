@@ -1,3 +1,97 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --background: #f4f1e9;
+  --surface: #ebe7dc;
+  --surface-strong: #dfd9ca;
+  --foreground: #17211f;
+  --muted: #5f6b67;
+  --line: rgba(23, 33, 31, 0.16);
+  --accent: #087f70;
+  --accent-strong: #055f55;
+  --accent-soft: #cce7df;
+}
+
+.dark {
+  --background: #101716;
+  --surface: #182220;
+  --surface-strong: #202d2a;
+  --foreground: #edf3ef;
+  --muted: #a5b3ae;
+  --line: rgba(237, 243, 239, 0.14);
+  --accent: #56d6bd;
+  --accent-strong: #83ead5;
+  --accent-soft: #193d37;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+::selection { background: var(--accent); color: var(--background); }
+a, button { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.display-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.045em;
+}
+
+.page-shell { margin-inline: auto; width: min(100% - 2rem, 76rem); }
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.section-rule { border-top: 1px solid var(--line); }
+
+.data-grid {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+  opacity: 0.34;
+}
+
+.flow-line {
+  animation: flow 4s linear infinite;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background-size: 200% 100%;
+}
+
+.reveal { animation: reveal 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes flow { to { background-position: -200% 0; } }
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 640px) { .page-shell { width: min(100% - 3rem, 76rem); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,133 +1,67 @@
-import React from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
-import { BsGithub, BsArrowUpRightSquare } from 'react-icons/bs'
-import SlideUp from './SlideUp'
+import { BsGithub, BsArrowUpRight } from 'react-icons/bs'
 
-type Project = {
-    name: string
-    description: string
-    image: string
-    github: string
-    link: string
-    highlights?: string[]
-    techStack?: string[]
-}
-
-const projects: Project[] = [
-    {
-        name: 'Instagram Follower Insights',
-        description: 'Privacy-first analytics suite that parses Instagram follower exports entirely in the browser. Compare snapshots over time, surface pending requests, and keep every dataset encrypted on-device.',
-        image: '/instagram-insights.png',
-        github: 'https://github.com/matucho01/instagram-follower-insights',
-        link: 'https://instagram-follower-insights.vercel.app/',
-        highlights: [
-            'Offline parsing pipeline with Web Workers, JSZip, and Papaparse',
-            'Encrypted saved sessions powered by AES-GCM + IndexedDB',
-            'Snapshot comparison view to track gained and lost followers',
-        ],
-        techStack: ['Next.js 15', 'TypeScript', 'Zustand', 'Tailwind CSS', 'JSZip', 'Vitest'],
-    },
-    {
-        name: 'Open Attestation Verification Application',
-        description: 'Verification dashboard for CSIRT that validates Open Attestation documents against the official API, providing instant feedback for credential authenticity checks.',
-        image: '/oa-verification-menu.png',
-        github: 'https://github.com/matucho01/oa-verification',
-        link: 'https://github.com/matucho01/oa-verification',
-        highlights: [
-            'One-click verification flow for OA-compliant documents',
-            'Responsive UI built with Next.js + Tailwind CSS',
-        ],
-        techStack: ['Next.js', 'Tailwind CSS', 'JavaScript'],
-    },
-    {
-        name: 'Game Gather Client',
-        description: 'Community platform that helps gamers discover parties, manage profiles, and coordinate play sessions across multiple titles with a responsive, mobile-first design.',
-        image: '/gamegather-menu.png',
-        github: 'https://github.com/matucho01/game-gather-client',
-        link: 'https://github.com/matucho01/game-gather-client',
-        highlights: [
-            'Authentication and profile management with protected routes',
-            'Reusable UI component system styled with Tailwind CSS',
-        ],
-        techStack: ['React', 'Tailwind CSS', 'TypeScript'],
-    },
+const projects = [
+  {
+    index: '01',
+    name: 'Instagram Follower Insights',
+    label: 'Privacy-first analytics',
+    description: 'A local-first analytics suite that turns Instagram exports into useful comparisons without sending personal data to a server.',
+    image: '/instagram-insights.png',
+    github: 'https://github.com/matucho01/instagram-follower-insights',
+    link: 'https://instagram-follower-insights.vercel.app/',
+    outcome: 'Encrypted on-device sessions, background parsing, and snapshot comparisons in one focused workflow.',
+    tech: ['Next.js 15', 'TypeScript', 'Web Workers', 'IndexedDB', 'Vitest'],
+  },
+  {
+    index: '02',
+    name: 'Open Attestation Verification',
+    label: 'Credential verification',
+    description: 'A responsive dashboard for CSIRT teams to validate Open Attestation documents and understand authenticity at a glance.',
+    image: '/oa-verification-menu.png',
+    github: 'https://github.com/matucho01/oa-verification',
+    link: 'https://github.com/matucho01/oa-verification',
+    outcome: 'A direct verification flow that translates a technical validation process into clear feedback.',
+    tech: ['Next.js', 'JavaScript', 'Tailwind CSS'],
+  },
+  {
+    index: '03',
+    name: 'Game Gather',
+    label: 'Community product',
+    description: 'A mobile-first community experience for discovering gaming parties, managing profiles, and coordinating play sessions.',
+    image: '/gamegather-menu.png',
+    github: 'https://github.com/matucho01/game-gather-client',
+    link: 'https://github.com/matucho01/game-gather-client',
+    outcome: 'Protected routes, reusable interface patterns, and responsive discovery flows for multiple game communities.',
+    tech: ['React', 'TypeScript', 'Tailwind CSS'],
+  },
 ]
 
-const ProjectsSection = () => {
-    return (
-        <section id='projects'>
-            <h1 className="text-center font-bold text-4xl">
-                Projects
-                <hr className='w-6 h-1 mx-auto my-4 bg-teal-500 border-0 rounded'></hr>
-            </h1>
-            <div className='flex flex-col space-y-28'>
-                {projects.map((project, index) => {
-                    return (
-                        <div key={index}>
-                            <SlideUp offset='-300px 0px -300px 0px'>
-                                <div className='flex flex-col animate-slideUpCubiBezier animation-delay-2 md:flex-row md:space-x-12'>
-                                    <div className='mt-8 md:w-1/2'>
-                                        <Link href={project.link} target='_blank'>
-                                            <Image
-                                                src={project.image}
-                                                alt={`${project.name} preview`}
-                                                width={1000}
-                                                height={1000}
-                                                className='rounded-xl shadow-xl hover:opacity-70'
-                                            />
-                                        </Link>
-                                    </div>
-                                    <div className='mt-12 md:w-1/2'>
-                                        <h1 className='text-4xl font-bold mb-6'>{project.name}</h1>
-                                        <p className='text-xl leading-7 mb-4 text-neutral-600 dark:text-neutral-400'>
-                                            {project.description}
-                                        </p>
-                                        {project.highlights && (
-                                            <ul className='mb-6 space-y-2 text-neutral-600 dark:text-neutral-400'>
-                                                {project.highlights.map((highlight, highlightIdx) => (
-                                                    <li key={highlightIdx} className='flex items-start text-base'>
-                                                        <span className='mr-2 mt-1 h-2 w-2 rounded-full bg-teal-500'></span>
-                                                        <span>{highlight}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        )}
-                                        {project.techStack && (
-                                            <div className='mb-6 flex flex-wrap gap-3'>
-                                                {project.techStack.map((tech, techIdx) => (
-                                                    <span
-                                                        key={techIdx}
-                                                        className='rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-700 dark:bg-stone-800 dark:text-teal-200'
-                                                    >
-                                                        {tech}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        )}
-                                        <div className='flex flex-row align-bottom space-x-4'>
-                                            <Link href={project.github} target='_blank'>
-                                                <BsGithub
-                                                    size={30}
-                                                    className='hover:-translate-y-1 transition-transform cursor-pointer'
-                                                />
-                                            </Link>
-                                            <Link href={project.link} target='_blank'>
-                                                <BsArrowUpRightSquare
-                                                    size={30}
-                                                    className='hover:-translate-y-1 transition-transform cursor-pointer'
-                                                />
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </div>
-                            </SlideUp>
-                        </div>
-                    )
-                })}
+export default function ProjectsSection() {
+  return (
+    <section id="work" className="page-shell py-24 sm:py-32">
+      <div className="max-w-3xl"><p className="eyebrow">Selected work</p><h2 className="display-text mt-5 text-5xl leading-[1.02] sm:text-7xl">Products built around real constraints.</h2></div>
+      <div className="mt-16 space-y-24 sm:mt-20 sm:space-y-32">
+        {projects.map((project, index) => (
+          <article key={project.name} className="grid items-center gap-9 lg:grid-cols-2 lg:gap-16">
+            <a href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.name}`} className={`group relative overflow-hidden rounded-[2rem] bg-[var(--surface)] p-3 ${index % 2 ? 'lg:order-2' : ''}`}>
+              <div className="absolute inset-x-8 top-0 h-px flow-line" aria-hidden="true" />
+              <Image src={project.image} alt={`${project.name} interface`} width={1200} height={800} className="aspect-[4/3] w-full rounded-[1.4rem] object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]" />
+            </a>
+            <div>
+              <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-wider text-[var(--accent)]"><span>{project.index}</span><span className="h-px w-8 bg-[var(--accent)]" /><span>{project.label}</span></div>
+              <h3 className="display-text mt-5 text-4xl leading-tight sm:text-5xl">{project.name}</h3>
+              <p className="mt-5 text-lg leading-8 text-[var(--muted)]">{project.description}</p>
+              <div className="mt-6 border-l-2 border-[var(--accent)] pl-5"><p className="text-sm font-semibold uppercase tracking-wider">What it delivers</p><p className="mt-2 leading-7 text-[var(--muted)]">{project.outcome}</p></div>
+              <div className="mt-6 flex flex-wrap gap-2">{project.tech.map((item) => <span key={item} className="rounded-full bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-strong)]">{item}</span>)}</div>
+              <div className="mt-8 flex gap-3">
+                <a href={project.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[var(--foreground)] px-5 py-2.5 text-sm font-semibold text-[var(--background)]">Open project <BsArrowUpRight /></a>
+                <a href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source code on GitHub`} className="grid h-10 w-10 place-items-center rounded-full border border-[var(--line)] hover:bg-[var(--surface)]"><BsGithub /></a>
+              </div>
             </div>
-        </section>
-    )
+          </article>
+        ))}
+      </div>
+    </section>
+  )
 }
-
-export default ProjectsSection

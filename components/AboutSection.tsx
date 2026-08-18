@@ -1,84 +1,101 @@
-import React from 'react'
-import Image from 'next/image'
-
-const skills = [
-  { skill: 'TypeScript' },
-  { skill: 'Python' },
-  { skill: 'React' },
-  { skill: 'Next.js' },
-  { skill: 'Tailwind CSS' },
-  { skill: 'Node.js' },
-  { skill: 'Express' },
-  { skill: 'SQL' },
-  { skill: 'MongoDB' },
-  { skill: 'AWS' },
-  { skill: 'Power BI' },
-  { skill: 'Data Visualization' },
+const expertise = [
+  {
+    title: 'Cloud & infrastructure',
+    copy: 'Designing AWS architectures, automating operational work, and treating infrastructure as repeatable systems.',
+    tools: ['AWS', 'Infrastructure as Code', 'Linux', 'Azure', 'Google Cloud'],
+  },
+  {
+    title: 'Data & analytics',
+    copy: 'Building near-real-time ETL pipelines, analytical models, and self-service dashboards that make data useful.',
+    tools: ['Python', 'SQL', 'Amazon QuickSight', 'Data modeling', 'ETL'],
+  },
+  {
+    title: 'Product engineering',
+    copy: 'Developing thoughtful web experiences from backend foundations to accessible, responsive interfaces.',
+    tools: ['TypeScript', 'Next.js', 'React', 'Node.js', 'MySQL'],
+  },
 ]
 
-const AboutSection = () => {
-  return (
-    <section id="about">
-      <div className="my-12 pb-12 md:pt-16 md:pb-48">
-        <h1 className="text-center font-bold text-4xl">
-          About Me
-          <hr className="w-6 h-1 mx-auto my-4 bg-teal-500 border-0 rounded"></hr>
-        </h1>
+const experience = [
+  {
+    period: '2024 — Present',
+    role: 'Innovation Engineer',
+    company: 'Xkale',
+    description: 'Designing cloud data systems for contact-center operations, from ingestion and infrastructure to models, dashboards, and product interfaces.',
+  },
+  {
+    period: '2023 — 2024',
+    role: 'Systems Engineer Trainee',
+    company: 'Xkale',
+    description: 'Created Amazon QuickSight reporting experiences and contributed to robust Node.js backend development.',
+  },
+  {
+    period: '2019 — 2024',
+    role: 'Software Engineering',
+    company: 'Escuela Politécnica Nacional',
+    description: 'Built the engineering foundation behind my work while leading student initiatives and digital inclusion programs.',
+  },
+]
 
-        <div className="flex flex-col space-y-10 items-stretch justify-center align-top md:space-x-10 md:space-y-0 md:p-4 md:flex-row md:text-left">
-          <div className="md:w-1/2 ">
-            <h1 className="text-center text-2xl font-bold mb-6 md:text-left">
-              Get to know me:
-            </h1>
-            <p>
-              {' '}
-              Hi, my name is Mateo and I am a{' '}
-              <span className='font-bold'>{'highly ambitious'}</span>,
-              <span className='font-bold'>{' self-motivated'}</span>, and
-              <span className='font-bold'>{' curious'}</span> software engineer
-              based in Quito, Ecuador.
-            </p>
-            <br />
-            <p>
-              I am very collaborative and always willing to work as part of a team, valuing the diversity
-              of perspectives and leveraging the strengths of each member to achieve better results.
-            </p>
-            <br />
-            <p>
-              Looking for opportunities that allow me to grow professionally and contribute my expertise,
-              I am eager to join
-              <span className='font-semibold text-teal-600'>
-                {' '}dynamic and passionate teams {' '}
-              </span> where I can apply my knowledge as well as learn
-              a lot in collaboration with people.
-            </p>
+const certifications = [
+  ['AWS Certified Solutions Architect – Associate', 'Amazon Web Services · 2025'],
+  ['Cloud Architecture with AWS', 'Simplilearn · 2025'],
+  ['Business Intelligence Foundation', 'CertiProf · 2024'],
+  ['Cloud Certified Partner', 'Genesys · 2024'],
+]
+
+export default function AboutSection() {
+  return (
+    <>
+      <section id="expertise" className="page-shell py-24 sm:py-32">
+        <div className="grid gap-12 lg:grid-cols-[.7fr_1.3fr]">
+          <div>
+            <p className="eyebrow">Expertise</p>
+            <h2 className="display-text mt-5 text-4xl leading-tight sm:text-5xl">Across the full path from raw data to human insight.</h2>
           </div>
-          <div className="text-center md:w-1/2 md:text-left">
-            <h1 className="text-2xl font-bold mb-6">My Skills</h1>
-            <div className="flex flex-wrap flex-row justify-center z-10 md:justify-start">
-              {skills.map((item, idx) => {
-                return (
-                  <p
-                    key={idx}
-                    className="bg-gray-200 px-4 py-2 mr-2 mt-2 text-gray-500 rounded font-semibold"
-                  >
-                    {item.skill}
-                  </p>
-                )
-              })}
-            </div>
-            <Image
-              src="/matuxo.webp"
-              alt=""
-              width={275}
-              height={275}
-              className="hidden md:block md:relative md:bottom-4 md:left-32 md:z-0"
-            />
+          <div className="section-rule">
+            {expertise.map((item, index) => (
+              <article key={item.title} className="grid gap-5 border-b border-[var(--line)] py-8 sm:grid-cols-[3rem_1fr]">
+                <span className="font-mono text-xs text-[var(--accent)]">0{index + 1}</span>
+                <div>
+                  <h3 className="text-xl font-semibold">{item.title}</h3>
+                  <p className="mt-3 max-w-2xl leading-7 text-[var(--muted)]">{item.copy}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {item.tools.map((tool) => <span key={tool} className="rounded-full border border-[var(--line)] px-3 py-1.5 text-xs font-medium text-[var(--muted)]">{tool}</span>)}
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section id="experience" className="bg-[var(--surface)] py-24 sm:py-32">
+        <div className="page-shell">
+          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div><p className="eyebrow">Experience</p><h2 className="display-text mt-5 text-5xl sm:text-6xl">Building with context.</h2></div>
+            <p className="max-w-md leading-7 text-[var(--muted)]">Engineering is most valuable when it understands the people, operations, and decisions around the technology.</p>
+          </div>
+          <div className="mt-14 section-rule">
+            {experience.map((item) => (
+              <article key={item.role} className="grid gap-3 border-b border-[var(--line)] py-8 md:grid-cols-[1fr_1fr_2fr] md:gap-8">
+                <p className="font-mono text-xs uppercase tracking-wider text-[var(--muted)]">{item.period}</p>
+                <div><h3 className="font-semibold">{item.role}</h3><p className="mt-1 text-sm text-[var(--accent)]">{item.company}</p></div>
+                <p className="leading-7 text-[var(--muted)]">{item.description}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-20 grid gap-10 lg:grid-cols-[.7fr_1.3fr]">
+            <div><p className="eyebrow">Credentials</p><h3 className="display-text mt-5 text-4xl">Continuous learning, applied.</h3></div>
+            <div className="grid gap-px overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2">
+              {certifications.map(([name, issuer]) => (
+                <div key={name} className="bg-[var(--background)] p-6"><p className="font-semibold leading-6">{name}</p><p className="mt-3 text-sm text-[var(--muted)]">{issuer}</p></div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
-
-export default AboutSection
